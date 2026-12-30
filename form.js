@@ -9,28 +9,27 @@
     attendance:['Буду','Не уверен','Не буду'],
     kids:['Да','Нет'],
     drinks:['Игристое','Вино','Виски','Коньяк','Водка','Другое','Без алкоголя'],
-    colors:['Красное','Белое'],
     transfer:['Да','Нет']
   };
+  const tastes=['Сухое','Полусухое','Полусладкое','Сладкое','Без разницы'];
   for(const box of form.querySelectorAll('[data-group]')){
-    const name=box.dataset.group;
-    for(const option of groups[name]){
+    const {group:name,wine}=box.dataset;
+    for(const option of wine?tastes:groups[name]){
       const label=document.createElement('label');
       const button=document.createElement('input');
-      button.type=['colors','drinks'].includes(name)?'checkbox':'radio';
+      button.type=(wine||name==='drinks')?'checkbox':'radio';
       button.name=name; button.value=option;
       button.required=name==='attendance';
+      if(wine) button.setAttribute('aria-label',wine+' '+option.toLowerCase());
+      if(option==='Вино') button.setAttribute('aria-controls','wine');
       const text=document.createElement('span');
       text.textContent=option;
       label.append(button,text);
       box.append(label);
     }
   }
-  const wines=[...form.querySelectorAll('select[data-wine]')];
-  for(const select of wines){
-    select.add(new Option('Выберите сладость',''));
-    for(const v of ['Сухое','Полусухое','Полусладкое','Сладкое','Без разницы']) select.add(new Option(v,v));
-  }
+  const wines=$('wine').querySelectorAll('[data-wine]');
+  const firstWine=$('wine').querySelector('input');
   for(const counter of form.querySelectorAll('.counter')){
     const input=counter.querySelector('input');
     const [minus,plus]=counter.querySelectorAll('button');
@@ -39,7 +38,6 @@
   }
   const checked=name=>[...form.querySelectorAll('input[name="'+name+'"]:checked')].map(el=>el.value);
   const choice=name=>checked(name)[0]||'';
-  const color=form.querySelector('[name="colors"]');
   const send=$('send'), failure=$('failure');
   const sendLabel=send.textContent;
   const notices=new Map();
@@ -49,12 +47,10 @@
     kids:'Уточните, будут ли с вами дети.',
     children:'Укажите число детей от 1 до 30.',
     transfer:'Уточните, нужен ли вам обратный трансфер.',
-    colors:'Выберите цвет вина. Можно оба.',
     other:'Напишите, что вы хотели бы пить.'
   };
   function promptFor(field){
-    if(field.dataset.wine) return field.dataset.wine==='Красное'
-      ? 'Выберите сладость красного вина.' : 'Выберите сладость белого вина.';
+    if(field===firstWine) return field.validationMessage;
     if(field.id==='seats') return 'Укажите число детских мест от 0 до '+field.max+'.';
     return prompts[field.id||field.name] || 'Проверьте ответ.';
   }
@@ -68,7 +64,7 @@
       if(notices.has(box)) continue;
       const msg=document.createElement('p');
       msg.className='field-error';
-      msg.id='error-'+(field.id||field.name||field.dataset.wine);
+      msg.id='error-'+(field===firstWine?'wine':field.id||field.name);
       msg.textContent=promptFor(field);
       const controls=box.matches('.choices')?box.querySelectorAll('input'):[field];
       for(const control of controls){
@@ -85,9 +81,11 @@
   }
   function reveal(start,end){
     const view=window.visualViewport, top=view?.offsetTop||0;
-    if(start.getBoundingClientRect().top<top+32 ||
-       end.getBoundingClientRect().bottom>top+(view?.height||innerHeight)-16){
-      start.scrollIntoView({block:'center'});
+    const bottom=top+(view?.height||innerHeight);
+    const from=start.getBoundingClientRect().top, to=end.getBoundingClientRect().bottom;
+    if(from<top+32 || to>bottom-16){
+      // Centre the question with its message. In landscape the choices may be taller than the screen.
+      window.scrollBy(0,Math.max((from+to-top-bottom)/2,to-bottom+16));
     }
   }
   function refresh(){
@@ -106,12 +104,15 @@
     const drinks=checked('drinks');
     const wine=extra&&drinks.includes('Вино');
     $('wine').hidden=!wine;
-    color.setCustomValidity(wine&&!checked('colors').length?'Выберите цвет вина':'');
-    for(const select of wines) select.parentElement.hidden=!wine||!checked('colors').includes(select.dataset.wine);
+    if(!drinks.includes('Вино')){
+      for(const item of $('wine').querySelectorAll('input:checked')) item.checked=false;
+    }
+    firstWine.setCustomValidity(wine&&!$('wine').querySelector('input:checked')
+      ? 'Выберите, какое вино вы предпочитаете.' : '');
     $('custom').hidden=!extra||!drinks.includes('Другое');
-    for(const el of form.querySelectorAll('input,select,button')){
+    for(const el of form.querySelectorAll('input,button')){
       el.disabled=!!el.closest('#reply [hidden]');
-      if(el.type==='number'||el.tagName==='SELECT'||el.id==='other') el.required=!el.disabled;
+      if(el.type==='number'||el.id==='other') el.required=!el.disabled;
     }
     for(const field of [$('guest'),$('other')]){
       field.setCustomValidity(field.value&&!field.value.trim()?'Введите текст':'');
@@ -135,6 +136,11 @@
   form.oninput=form.onchange=e=>{
     if(sending) return;
     const el=e.target;
+    // One taste per colour. Tapping the same choice again clears just that colour.
+    const column=el.closest('[data-wine]');
+    if(column && el.checked){
+      for(const item of column.querySelectorAll('input:checked')) if(item!==el) item.checked=false;
+    }
     if(el.name==='drinks' && el.checked){
       for(const item of form.querySelectorAll('[name="drinks"]')){
         if((item.value==='Без алкоголя')!==(el.value==='Без алкоголя')) item.checked=false;
@@ -149,7 +155,10 @@
   function payload(){
     const data=new FormData(form);
     const wine={};
-    for(const select of wines) if(!select.disabled) wine[select.dataset.wine]=select.value;
+    for(const {dataset} of wines){
+      const taste=data.get(dataset.group);
+      if(taste) wine[dataset.wine]=taste;
+    }
     return {id:key,name:data.get('name'),attendance:data.get('attendance'),kids:data.get('kids'),
       children:Number(data.get('children')),drinks:data.getAll('drinks'),wine,other:data.get('other'),
       transfer:data.get('transfer'),seats:Number(data.get('seats'))};
@@ -175,7 +184,7 @@
     // The portable review file has no action or network access.
     if(preview) return showResult(choice('attendance'));
     sending=true;
-    const enabled=form.querySelectorAll('input:enabled,select:enabled,button:enabled');
+    const enabled=form.querySelectorAll('input:enabled,button:enabled');
     let timeout,waiting;
     try{
       const reply=payload();

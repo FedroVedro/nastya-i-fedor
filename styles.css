@@ -70,7 +70,7 @@ p:last-child{margin-bottom:0}
 #secret p,.welcome,#wishes p,#people,#saved p,#reply>p{font:normal clamp(18px,2.5vw,21px)/1.52 Stationery,Book,serif;letter-spacing:.018em}
 #reply .hint{font:500 19px/1.28 Book,Georgia,serif;letter-spacing:.015em}
 #reply .caption,#reply legend{font:normal 19px/1.4 Stationery,Book,serif;letter-spacing:.035em}
-#reply input,#reply select{letter-spacing:.015em}
+#reply input{letter-spacing:.015em}
 #reply input::placeholder{color:#79624b}
 #reply .choices label{flex:0 0 auto}
 #reply .choices span{transition:background-color .18s,color .18s}
@@ -245,11 +245,11 @@ body:has(#enlarged[open]){overflow:hidden}
 #reply{max-width:515px;margin:auto;text-align:left}
 #reply>p{text-align:center}
 fieldset{min-width:0;padding:0;border:0;margin:28px 0 0}
-legend,.caption,#custom,#wine label:not(.choices label){font:600 23px/1.25 Book,serif;letter-spacing:.02em;padding:0;margin-bottom:10px}
-.caption,#custom,#wine label:not(.choices label){display:block;margin-top:21px}
-input,select{border:1px solid #b89971;background:#fffaf1;border-radius:3px;padding:13px;color:var(--ink);font:normal 18px/1.35 Stationery,Book,serif;max-width:100%}
-input[type=text],select{width:100%}
-select,#other{margin-top:7px}
+legend,.caption,#custom{font:600 23px/1.25 Book,serif;letter-spacing:.02em;padding:0;margin-bottom:10px}
+.caption,#custom{display:block;margin-top:21px}
+input{border:1px solid #b89971;background:#fffaf1;border-radius:3px;padding:13px;color:var(--ink);font:normal 18px/1.35 Stationery,Book,serif;max-width:100%}
+input[type=text]{width:100%}
+#other{margin-top:7px}
 .choices{display:flex;flex-wrap:wrap;gap:8px}
 .choices label{cursor:pointer;position:relative}
 .choices input{width:1px;height:1px;position:absolute;opacity:0;margin:0;padding:0}
@@ -257,6 +257,15 @@ select,#other{margin-top:7px}
 .choices input:focus-visible+span{outline:3px solid #a87942;outline-offset:2px}
 .choices input:checked+span{background:var(--olive);color:#fff;border-color:var(--olive)}
 .choices input[type=checkbox]+span:before{content:'';display:inline-block;border:1px solid currentColor;width:12px;height:12px;border-radius:2px;line-height:11px;text-align:center}
+.wine-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,3vw,20px)}
+.wine-options fieldset{margin:0}
+#reply .wine-options legend{margin:0 auto 12px;color:var(--wine);font-size:21px;letter-spacing:.02em}
+.wine-options svg{width:21px;vertical-align:middle;margin:-4px 1px 0 0;color:#d7ac52}
+.wine-options fieldset:last-child svg{color:var(--wine)}
+.wine-options [data-wine]{display:grid;gap:7px}
+.wine-options [data-group=red] :checked+span{background:var(--wine);border-color:var(--wine)}
+#wine .choices span{justify-content:center;gap:5px;padding:9px 3px 6px;letter-spacing:0;font-size:clamp(15px,4.35vw,18px)}
+#wine .choices input:not(:checked)+span:before{display:none}
 
 .hint{color:#644d3c;max-width:none;margin:0 0 14px}
 #maybe,#seat-note{margin-top:14px}
@@ -355,7 +364,7 @@ footer .ornament{margin-top:38px}
   #fitting[open] .garments{animation:paper-in .36s var(--ease)}
   .sign.seen{animation:unravel 1.2s var(--ease)}
   #reply .choices input:checked+span{animation:check .25s ease-out}
-  #wine,#custom,#child-count,#kid-seats,#wine>label,#extra,#maybe{animation:paper-in .32s var(--ease)}
+  #wine,#custom,#child-count,#kid-seats,#extra,#maybe{animation:paper-in .32s var(--ease)}
   #saved .seal{animation:show-seal .6s ease-out backwards}
   #saved .seal path{animation-delay:.32s;animation-duration:.55s}
   #saved h3,#saved p{animation:paper-in .54s .25s var(--ease) backwards}

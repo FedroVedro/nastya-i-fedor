@@ -10,13 +10,13 @@
   <title>Настя и Фёдор · Свадебное приглашение</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/cover.png" as="image">
-  <link rel="stylesheet" href="styles.css?v=3935d726">
+  <link rel="stylesheet" href="styles.css?v=3dd6f847">
   <script src="details.js?v=63c892ea" defer></script>
   <script src="signature.js" defer></script>
   <script src="invitation.js?v=b8ca0f56" defer></script>
   <script src="album.js?v=6b4a0ad0" defer></script>
   <script src="dress.js" defer></script>
-  <script src="form.js?v=92da6184" defer></script>
+  <script src="form.js?v=e2eaa772" defer></script>
 </head>
 <body class="closed">
 <div class="velvet" aria-hidden="true"></div>
@@ -269,10 +269,29 @@
             <p class="hint">Можно выбрать несколько напитков или пропустить вопрос.</p>
             <div class="choices" data-group="drinks"></div>
             <fieldset id="wine" hidden>
-              <legend>Какое вино?</legend>
-              <div class="choices" data-group="colors"></div>
-              <label hidden>Красное вино<select data-wine="Красное"></select></label>
-              <label hidden>Белое вино<select data-wine="Белое"></select></label>
+              <legend>Какое вино вы любите?</legend>
+              <p class="hint">Можно выбрать по одному варианту в каждой колонке.</p>
+              <div class="choices wine-options">
+                <fieldset>
+                  <legend>
+                    <svg aria-hidden="true" viewBox="0 0 24 34">
+                      <g id="goblet">
+                        <path d="M4 10Q8 8.5 12 10T20 10C21 22 3 22 4 10Z" fill="currentColor"/>
+                        <path d="M5 2H19C20 7 22 11 20 15A8.8 8.8 0 0 1 4 15C2 11 4 7 5 2ZM12 20V31M6 32Q12 30 18 32" fill="none" stroke="#674428" stroke-linecap="round" stroke-width="1.25"/>
+                      </g>
+                    </svg>
+                    Белое
+                  </legend>
+                  <div data-group="white" data-wine="Белое"></div>
+                </fieldset>
+                <fieldset>
+                  <legend>
+                    <svg aria-hidden="true" viewBox="0 0 24 34"><use href="#goblet"/></svg>
+                    Красное
+                  </legend>
+                  <div data-group="red" data-wine="Красное"></div>
+                </fieldset>
+              </div>
             </fieldset>
             <label id="custom" hidden>Ваш вариант<input type="text" id="other" name="other" maxlength="140"></label>
           </fieldset>
