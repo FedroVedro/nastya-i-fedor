@@ -3,7 +3,7 @@ const byId = id => document.getElementById(id);
 const intro = byId('intro'), cover = byId('cover'), card = byId('card');
 const letter = byId('letter'), dog = byId('dog');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let busy = false, strokes = 0;
+let busy = false;
 
 // Coordinates follow the empty spaces between the engraved branches of the 941 × 1672 cover.
 const branches = [
@@ -92,8 +92,6 @@ function sign(){
 async function openLetter(){
   if(busy || intro.hidden) return;
   busy = true;
-  dog.replaceChildren();
-  strokes = 0;
   intro.inert = true;
   letter.hidden = false;
   letter.inert = true;
@@ -164,17 +162,7 @@ byId('show-cover').onclick = ()=>{
   byId('reveal').focus({preventScroll:true});
 };
 dog.onclick = ()=>{
-  if(++strokes===2){
-    strokes=0;
-    dog.replaceChildren();
-    byId('secret').showModal();
-    return;
-  }
-  const heart=document.createElement('span');
-  heart.textContent='♡';
-  heart.setAttribute('aria-hidden','true');
-  dog.append(heart);
-  setTimeout(()=>heart.remove(),1150);
+  if(!busy && !intro.hidden) byId('secret').showModal();
 };
 byId('secret').onclick=e=>{if(e.target===byId('secret')) byId('secret').close()};
 for(const key of ['date','gathering','venue','address','deadline','route','plannerName','plannerPhone']){
