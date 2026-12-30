@@ -23,7 +23,8 @@ function restDog(){
 }
 function cueDog(delay=1225){
   restDog();
-  if(!brush || !window.Path2D || !cover.naturalWidth || document.hidden ||
+  // The PNG header reports its size before the bottom of the card is available.
+  if(!brush || !window.Path2D || !cover.complete || !cover.naturalWidth || document.hidden ||
      reduced.matches || intro.hidden || busy || secret.open) return;
   dogTimer=setTimeout(prickEar,delay);
 }
