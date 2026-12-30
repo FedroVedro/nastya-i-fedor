@@ -12,6 +12,8 @@ pose.width=84*2; pose.height=64*2;
 pose.className='whippet';
 pose.setAttribute('aria-hidden','true');
 const brush=pose.getContext('2d');
+// Start times are 4.5 s apart. Keep the unhurried motion of the ear and muzzle.
+const dogGestureMs=1700, dogPauseMs=4500-dogGestureMs;
 let dogTimer, dogFrame;
 function restDog(){
   clearTimeout(dogTimer);
@@ -19,7 +21,7 @@ function restDog(){
   pose.remove();
   pose.style.opacity=0;
 }
-function cueDog(delay=2450){
+function cueDog(delay=1225){
   restDog();
   if(!brush || !window.Path2D || !cover.naturalWidth || document.hidden ||
      reduced.matches || intro.hidden || busy || secret.open) return;
@@ -45,14 +47,14 @@ function prickEar(){
   }
   function frame(now){
     const t=Math.max(0,now-start);
-    if(t>=1700){ cueDog(7300); return; }
+    if(t>=dogGestureMs){ cueDog(dogPauseMs); return; }
     function gesture(from,peak,hold,end){
       const u=Math.max(0,Math.min(1,(t-from)/(peak-from),(end-t)/(end-hold)));
       return u*u*(3-2*u);
     }
-    const lift=gesture(120,590,875,1700);
+    const lift=gesture(120,590,875,dogGestureMs);
     const flick=gesture(45,235,255,575);
-    pose.style.opacity=Math.min(1,t/105,(1700-t)/180);
+    pose.style.opacity=Math.min(1,t/105,(dogGestureMs-t)/180);
     brush.setTransform(2,0,0,2,-172*2,-1294*2);
     brush.clearRect(172,1294,84,64);
     // Expose matching paper and the nape under the raised muzzle.
@@ -72,7 +74,7 @@ function prickEar(){
 cover.addEventListener('load',()=>cueDog());
 document.addEventListener('visibilitychange',()=>cueDog());
 reduced.addEventListener('change',()=>cueDog());
-secret.addEventListener('close',()=>cueDog(7300));
+secret.addEventListener('close',()=>cueDog(dogPauseMs));
 cueDog();
 
 // Coordinates follow the empty spaces between the engraved branches of the 941 × 1672 cover.
