@@ -10,10 +10,10 @@
   <title>Настя и Фёдор · Свадебное приглашение</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/cover.png" as="image">
-  <link rel="stylesheet" href="styles.css">
-  <script src="details.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=fee5eae5">
+  <script src="details.js?v=63c892ea" defer></script>
   <script src="signature.js" defer></script>
-  <script src="invitation.js" defer></script>
+  <script src="invitation.js?v=42b134fe" defer></script>
   <script src="album.js" defer></script>
   <script src="dress.js" defer></script>
   <script src="form.js" defer></script>
@@ -53,6 +53,7 @@
       </div>
       <p class="dedication">Приглашаем вас<br>на нашу свадьбу</p>
       <p class="date" id="date">Дату сообщим чуть позже</p>
+      <p class="arrival">Сбор гостей в <time id="gathering"></time></p>
       <svg class="flourish" viewBox="0 0 240 38" fill="none" aria-hidden="true">
         <path pathLength="1" d="M2 20C29 -4 76 45 103 26C126 9 89 6 99 20C111 38 147 9 139 4C132 -2 113 36 108 32C102 27 133 8 139 19C143 28 126 31 131 21C149 -7 205 41 238 19"/>
       </svg>
@@ -64,7 +65,7 @@
       <div class="venue-prints">
         <button type="button" aria-label="Увеличить фото — фасад"><img src="assets/album/outside.webp" width="1179" height="748" alt="Стеклянный павильон клуба «Барабара» со стороны входа"></button>
         <button type="button" aria-label="Увеличить фото — зал"><img src="assets/album/inside.webp" width="960" height="1280" alt="Праздничный стол под стеклянной крышей павильона"></button>
-        <a id="venue-site" hidden target="_blank" rel="noopener noreferrer">Сайт площадки <span aria-hidden="true">↗</span></a>
+        <p id="address"></p>
       </div>
     </section>
     <dialog id="enlarged" aria-label="Фотография площадки">
@@ -83,14 +84,13 @@
               <img src="assets/album/06.webp" alt="Фёдор на одном колене надевает кольцо Насте у водопада" aria-hidden="true">
               <img src="assets/album/07.webp" alt="Поцелуй у моря на закате" aria-hidden="true">
               <img src="assets/album/08.webp" alt="Наши силуэты под звёздным небом" aria-hidden="true" class="stars">
-              <img src="assets/album/02.webp" alt="Вдвоём у берёзы в вечернем лесу" aria-hidden="true" class="birch">
             </div>
           </div>
           <div class="album-controls">
             <button type="button" id="back" aria-label="Предыдущий кадр">
               <svg viewBox="0 0 42 18" aria-hidden="true"><path d="M41 9H2M11 1Q8 7 2 9Q8 11 11 17"/></svg>
             </button>
-            <span id="indicators" aria-live="polite" aria-atomic="true">01 / 08</span>
+            <span id="indicators" aria-live="polite" aria-atomic="true">01 / 07</span>
             <button type="button" id="forward" aria-label="Следующий кадр">
               <svg viewBox="0 0 42 18" aria-hidden="true"><path d="M1 9H40M31 1Q34 7 40 9Q34 11 31 17"/></svg>
             </button>
@@ -236,7 +236,7 @@
     </section>
     <section id="wishes">
       <h2>Пожелания</h2>
-      <p>Главное для нас — провести этот день вместе. А если вы задумали сюрприз, договоритесь с ведущим. Мы постараемся ни о чём не догадаться!</p>
+      <p>Главное для нас — провести этот день вместе. А если вы задумали сюрприз, <a href="#contacts">расскажите о нём Юле</a>. Мы постараемся ни о чём не догадаться!</p>
       <div class="ornament" aria-hidden="true"></div>
     </section>
     <section id="rsvp">
@@ -306,9 +306,19 @@
         <button id="edit" class="textlink">Изменить мой ответ</button>
       </div>
     </section>
-    <footer>
+    <footer id="contacts">
       <h2>Контакты</h2>
-      <p id="people">Контакты ведущего и организатора добавим чуть позже. Пока можно написать нам в том чате, где вы получили приглашение.</p>
+      <div id="people">
+        <p>По всем вопросам о свадьбе обращайтесь к&nbsp;Юле. Она свяжет вас с&nbsp;ведущим и&nbsp;поможет всё согласовать.</p>
+        <p id="plannerName"></p>
+        <a id="call" aria-labelledby="callLabel plannerPhone">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7.2 2.8c.5 0 1 .3 1.2.9l1.2 3.8c.2.5 0 1.1-.4 1.5l-1.6 1.5a15 15 0 0 0 5.9 5.9l1.5-1.6c.4-.4 1-.6 1.5-.4l3.8 1.2c.6.2.9.7.9 1.2v2.6c0 1.1-.9 2-2 1.9A18.2 18.2 0 0 1 2.7 4.8c-.1-1.1.8-2 1.9-2Z"/>
+          </svg>
+          <span id="callLabel" hidden>Позвонить Юле</span>
+          <span id="plannerPhone"></span>
+        </a>
+      </div>
       <div class="ornament" aria-hidden="true"></div>
       <p class="sign">С любовью,<br>Настя и Фёдор</p>
       <a href="#greeting">К началу письма ↑</a>

@@ -60,6 +60,8 @@ p:last-child{margin-bottom:0}
 .quick{justify-content:center;gap:18px;font:normal 12px/1.3 Stationery,serif;letter-spacing:.07em;text-transform:uppercase}
 .quick>*{padding:0 3px}
 #greeting .date{font-size:clamp(19px,3.5vw,25px);margin:26px auto 0;color:var(--wine);max-width:72%;letter-spacing:.1em}
+.arrival{font:normal clamp(17px,2.7vw,21px)/1.45 Stationery,Book,serif;letter-spacing:.025em;margin:3px auto 0;color:var(--wine)}
+.arrival time{font-variant-numeric:lining-nums}
 .flourish{width:43%;max-width:200px;stroke:var(--brass);stroke-width:1.4;display:block;margin:20px auto}
 .welcome{width:70%;text-wrap:balance}
 #venue{font:normal clamp(16px,2.6vw,20px)/1.65 Stationery,Book,serif;letter-spacing:.12em;text-transform:uppercase;text-wrap:balance;margin:6px auto 24px}
@@ -89,13 +91,12 @@ p:last-child{margin-bottom:0}
 #place{padding:clamp(36px,7vw,62px) 7% clamp(40px,7vw,60px)}
 #place h2{margin-bottom:10px}
 #venue{max-width:28ch;margin-bottom:clamp(26px,5vw,39px)}
-.venue-prints{position:relative;width:100%;margin:auto;padding-bottom:24%}
+.venue-prints{position:relative;width:100%;margin:auto}
 .venue-prints button{display:block;cursor:zoom-in}
 .venue-prints img{display:block;width:100%;height:auto;border:clamp(4px,1vw,8px) solid var(--cream);box-shadow:0 6px 15px #21030980}
 .venue-prints button:first-child{width:93%;transform:rotate(-2.2deg)}
 .venue-prints button:nth-child(2){position:absolute;bottom:0;right:1%;width:40%;transform:rotate(4deg)}
-#venue-site{position:absolute;bottom:3%;left:0;width:56%;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font:normal clamp(15px,3vw,20px)/1.4 Stationery,serif;color:var(--gold);text-underline-offset:6px}
-#venue-site span{font-family:Georgia,serif}
+#address{width:55%;margin:0;padding:6% 0 2%;white-space:pre-line;font:normal clamp(14.5px,4.2vw,21px)/1.42 Stationery,Book,serif;color:var(--gold);text-wrap:balance;letter-spacing:normal}
 body:has(#enlarged[open]){overflow:hidden}
 #enlarged{padding:0;border:0;background:transparent;overflow:visible;max-width:96vw;max-height:94dvh;cursor:zoom-out}
 #enlarged::backdrop{background:#160708e8}
@@ -139,8 +140,7 @@ body:has(#enlarged[open]){overflow:hidden}
 #slides{position:relative;overflow:hidden;aspect-ratio:5/7;isolation:isolate;touch-action:pan-y pinch-zoom;user-select:none;background:var(--ink)}
 #slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transform:scale(var(--zoom,1)) translateY(var(--shift,0%))}
 #slides img[aria-hidden=false]{opacity:1;z-index:1}
-/* These two files have black bands. Position their actual photos inside the mount. */
-#slides .birch{--zoom:1.35;--shift:-3.4%}
+/* Keep the black bands of the night photo outside the mount. */
 #slides .stars{--zoom:1.08;--shift:1%}
 .album-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(100%,318px);margin:14px auto 0;color:var(--wine)}
 .album-controls button{display:grid;place-items:center;width:48px;height:48px}
@@ -274,6 +274,11 @@ select,#other{margin-top:7px}
 .textlink{display:block;padding:13px;margin:8px auto 0;text-decoration:underline}
 #saved:focus{outline:none}
 footer>a{display:inline-block;margin-top:24px}
+#people p:first-child{max-width:34ch;text-wrap:balance}
+#plannerName{margin:1em auto 0;color:var(--gold);font:500 clamp(30px,5.3vw,36px)/1.2 Book,serif}
+#call{display:inline-flex;min-height:48px;align-items:center;gap:.48em;white-space:nowrap;letter-spacing:.04em;font-size:clamp(19px,3.6vw,23px);text-decoration-color:var(--brass);text-underline-offset:6px}
+#call svg{color:var(--gold);margin-bottom:3px}
+#call:hover,#call:focus-visible{color:var(--gold);text-decoration-color:currentColor}
 footer .sign{font-size:clamp(40px,9vw,62px);margin:20px auto}
 footer .ornament{margin-top:38px}
 @media(max-width:760px){
@@ -336,8 +341,8 @@ footer .ornament{margin-top:38px}
   #botany canvas:nth-child(4){animation-delay:1.05s}
   #botany canvas:nth-child(3){--drift:32%;--swing:22deg;animation-delay:.95s}
   #greeting h1{animation:paper-in .74s .62s backwards}
-  .welcome,.dedication,.date{animation:paper-in .72s var(--ease) backwards;animation-delay:1.35s}
-  #greeting .date{animation-delay:1.56s}
+  .welcome,.dedication,.date,.arrival{animation:paper-in .72s var(--ease) backwards;animation-delay:1.35s}
+  #greeting .date,.arrival{animation-delay:1.56s}
   .welcome{animation-delay:1.68s}
   .flourish path,.seal path{stroke-dasharray:1;animation:pen 1.25s 1.52s ease-in-out backwards}
   .ornament.seen,#program.seen h2{animation:unravel .84s var(--ease)}

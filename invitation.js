@@ -177,20 +177,16 @@ dog.onclick = ()=>{
   setTimeout(()=>heart.remove(),1150);
 };
 byId('secret').onclick=e=>{if(e.target===byId('secret')) byId('secret').close()};
-for(const key of ['date','venue','deadline','route']) if(wedding[key]) byId(key).textContent=(key==='deadline'?' ':'')+wedding[key];
-if(wedding.venueSite?.startsWith('https://')){
-  byId('venue-site').href=wedding.venueSite;
-  byId('venue-site').hidden=false;
+for(const key of ['date','gathering','venue','address','deadline','route','plannerName','plannerPhone']){
+  if(wedding[key]) byId(key).textContent=(key==='deadline'?' ':'')+wedding[key];
 }
-if(wedding.hostPhone||wedding.plannerPhone){
-  const people=byId('people');
-  people.replaceChildren();
-  for(const [who,phone] of [['Ведущий',wedding.hostPhone],['Организатор',wedding.plannerPhone]]){
-    if(!phone) continue;
-    const a=document.createElement('a');
-    a.href='tel:'+phone.replace(/[^0-9+]/g,''); a.textContent=who+' · '+phone;
-    people.append(a,document.createElement('br'));
-  }
+if(wedding.plannerPhone) byId('call').href='tel:'+wedding.plannerPhone.replace(/[^0-9+]/g,'');
+else byId('call').hidden=true;
+if(wedding.hostPhone){
+  const host=document.createElement('a');
+  host.href='tel:'+wedding.hostPhone.replace(/[^0-9+]/g,'');
+  host.textContent='Ведущий · '+wedding.hostPhone;
+  byId('people').append(host);
 }
 
 // Finite accents. Content is visible without IntersectionObserver and stays readable on a fast scroll.

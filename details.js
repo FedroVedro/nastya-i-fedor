@@ -1,8 +1,11 @@
 // Только данные, которые можно показывать всем гостям. Пустые значения оставляют текст-заглушку.
 const wedding = {
   date: '10 сентября 2027',
+  gathering: '15:30',
   venue: 'Загородный клуб «Барабара»',
-  venueSite: 'https://barabara-club.ru/',
+  address: 'Воронежская область,\nсело Девица,\nпер. Ровенки, 2Б',
   deadline: '', route: '',
-  hostPhone: '', plannerPhone: ''
+  hostPhone: '',
+  plannerName: 'Юля Салехова',
+  plannerPhone: '+7 952 958-15-10'
 };
