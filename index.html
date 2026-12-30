@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#300e11">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://script.google.com https://script.googleusercontent.com">
+  <title>Настя и Фёдор · Свадебное приглашение</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/cover.png" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script src="details.js" defer></script>
+  <script src="signature.js" defer></script>
+  <script src="invitation.js" defer></script>
+  <script src="album.js" defer></script>
+  <script src="dress.js" defer></script>
+  <script src="form.js" defer></script>
+</head>
+<body class="closed">
+<div class="velvet" aria-hidden="true"></div>
+<div id="intro">
+  <div id="card">
+    <button type="button" id="reveal" aria-label="Настя и Фёдор. Открыть приглашение">
+      <img id="cover" src="assets/cover.png" alt="Настя и Фёдор" width="941" height="1672" draggable="false">
+      <span class="foil"></span>
+    </button>
+    <button type="button" id="dog" aria-label="Погладить уиппета"></button>
+  </div>
+  <noscript>Включите JavaScript, чтобы открыть приглашение и ответить.</noscript>
+</div>
+<dialog id="secret" aria-labelledby="surprise">
+  <form method="dialog">
+    <button class="close" aria-label="Закрыть записку">×</button>
+    <div class="portrait" aria-hidden="true"></div>
+    <h2 id="surprise">Только тсс!</h2>
+    <p>Дважды погладили? Тогда вы в деле!</p>
+    <p>На свадьбе шепните ведущему <strong>«Я от уиппета»</strong>. Среди тех, кто меня нашёл, Настя и Фёдор разыграют подарок.</p>
+    <p>А меня, если что, вы не видели.</p>
+    <button class="solid">Никому не скажу</button>
+  </form>
+</dialog>
+<main id="letter" hidden>
+  <div class="paper">
+    <header id="greeting" tabindex="-1">
+      <div class="quick"><button id="show-cover">‹ Обложка</button><a href="#rsvp">Ответить ↓</a></div>
+      <div id="botany" aria-hidden="true"></div>
+      <h1>Дорогие наши!</h1>
+      <div class="couple" role="img" aria-label="Настя и Фёдор">
+        <canvas id="signature" width="1440" height="1296" hidden></canvas>
+        <span>Настя<br>&amp;<br>Фёдор</span>
+      </div>
+      <p class="dedication">Приглашаем вас<br>на нашу свадьбу</p>
+      <p class="date" id="date">Дату сообщим чуть позже</p>
+      <svg class="flourish" viewBox="0 0 240 38" fill="none" aria-hidden="true">
+        <path pathLength="1" d="M2 20C29 -4 76 45 103 26C126 9 89 6 99 20C111 38 147 9 139 4C132 -2 113 36 108 32C102 27 133 8 139 19C143 28 126 31 131 21C149 -7 205 41 238 19"/>
+      </svg>
+      <p class="welcome">Когда мы представляем этот день, то видим за одним большим столом всех, кого любим. Нам очень хочется, чтобы вы были рядом.</p>
+    </header>
+    <section id="place" class="location">
+      <h2>Место встречи</h2>
+      <p id="venue">Место сообщим чуть позже.</p>
+      <div class="venue-prints">
+        <button type="button" aria-label="Увеличить фото — фасад"><img src="assets/album/outside.webp" width="1179" height="748" alt="Стеклянный павильон клуба «Барабара» со стороны входа"></button>
+        <button type="button" aria-label="Увеличить фото — зал"><img src="assets/album/inside.webp" width="960" height="1280" alt="Праздничный стол под стеклянной крышей павильона"></button>
+        <a id="venue-site" hidden target="_blank" rel="noopener noreferrer">Сайт площадки <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <dialog id="enlarged" aria-label="Фотография площадки">
+      <button type="button" aria-label="Закрыть фотографию">×</button>
+    </dialog>
+    <section id="story" aria-labelledby="album-title">
+      <div class="album-page">
+        <h2 id="album-title">Про нас</h2>
+        <div class="gallery" role="group" aria-roledescription="фотоальбом" aria-labelledby="album-title">
+          <div class="mount">
+            <div id="slides" tabindex="0" role="group" aria-label="Наши фотографии. Прокручивайте страницу или используйте стрелки">
+              <img src="assets/album/01.webp" alt="Настя и Фёдор улыбаются друг другу у белых колонн" aria-hidden="false">
+              <img src="assets/album/03.webp" alt="Селфи на Красной площади" aria-hidden="true">
+              <img src="assets/album/04.webp" alt="Портрет на солнце у колоннады" aria-hidden="true">
+              <img src="assets/album/05.webp" alt="Обнимаемся на фоне гор" aria-hidden="true">
+              <img src="assets/album/06.webp" alt="Фёдор на одном колене надевает кольцо Насте у водопада" aria-hidden="true">
+              <img src="assets/album/07.webp" alt="Поцелуй у моря на закате" aria-hidden="true">
+              <img src="assets/album/08.webp" alt="Наши силуэты под звёздным небом" aria-hidden="true" class="stars">
+              <img src="assets/album/02.webp" alt="Вдвоём у берёзы в вечернем лесу" aria-hidden="true" class="birch">
+            </div>
+          </div>
+          <div class="album-controls">
+            <button type="button" id="back" aria-label="Предыдущий кадр">
+              <svg viewBox="0 0 42 18" aria-hidden="true"><path d="M41 9H2M11 1Q8 7 2 9Q8 11 11 17"/></svg>
+            </button>
+            <span id="indicators" aria-live="polite" aria-atomic="true">01 / 08</span>
+            <button type="button" id="forward" aria-label="Следующий кадр">
+              <svg viewBox="0 0 42 18" aria-hidden="true"><path d="M1 9H40M31 1Q34 7 40 9Q34 11 31 17"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="album-hint">Листайте вниз <svg viewBox="0 0 14 24" aria-hidden="true"><path d="M7 1v21M1 15q5 3 6 7 1-4 6-7"/></svg></p>
+      </div>
+    </section>
+    <section id="dress" aria-labelledby="dress-title">
+      <div class="ornament" aria-hidden="true"></div>
+      <h2 id="dress-title">Дресс-код</h2>
+      <p>Эти оттенки — для вдохновения. Главное, чтобы вам было комфортно и&nbsp;хотелось танцевать.</p>
+      <div class="palette">
+        <div class="halo" aria-hidden="true">
+          <div class="monogram"><span>Настя</span> <span>и</span> <span>Фёдор</span></div>
+        </div>
+        <ol aria-label="Оттенки по часовой стрелке" role="list">
+            <li style="--n:0;--color:var(--tone0);--pos:0.9259% 1.3761%;--x:0.000cqi;--y:-29.000cqi"><span>Бордо</span></li>
+            <li style="--n:1;--color:var(--tone1);--pos:99.0741% 50.0000%;--x:14.500cqi;--y:-25.115cqi"><span>Тёмная роза</span></li>
+            <li style="--n:2;--color:var(--tone2);--pos:0.9259% 98.6239%;--x:25.115cqi;--y:-14.500cqi"><span>Терракота</span></li>
+            <li style="--n:3;--color:var(--tone3);--pos:99.0741% 1.3761%;--x:29.000cqi;--y:-0.000cqi"><span>Старое золото</span></li>
+            <li style="--n:4;--color:var(--tone4);--pos:33.6420% 1.3761%;--x:25.115cqi;--y:14.500cqi"><span>Тёплый беж</span></li>
+            <li style="--n:5;--color:var(--tone5);--pos:66.3580% 98.6239%;--x:14.500cqi;--y:25.115cqi"><span>Серый</span></li>
+            <li style="--n:6;--color:var(--tone6);--pos:66.3580% 50.0000%;--x:0.000cqi;--y:29.000cqi"><span>Графит</span></li>
+            <li style="--n:7;--color:var(--tone7);--pos:33.6420% 50.0000%;--x:-14.500cqi;--y:25.115cqi"><span>Слива</span></li>
+            <li style="--n:8;--color:var(--tone8);--pos:33.6420% 98.6239%;--x:-25.115cqi;--y:14.500cqi"><span>Тёмно-синий</span></li>
+            <li style="--n:9;--color:var(--tone9);--pos:66.3580% 1.3761%;--x:-29.000cqi;--y:0.000cqi"><span>Хвоя</span></li>
+            <li style="--n:10;--color:var(--tone10);--pos:0.9259% 50.0000%;--x:-25.115cqi;--y:-14.500cqi"><span>Олива</span></li>
+            <li style="--n:11;--color:var(--tone11);--pos:99.0741% 98.6239%;--x:-14.500cqi;--y:-25.115cqi"><span>Шоколад</span></li>
+        </ol>
+      </div>
+      <div class="dress-note">
+          <p>В&nbsp;этот день нам бы хотелось оставить чисто-белый цвет невесте. Молочный и&nbsp;айвори прекрасно подойдут.</p>
+          <p>Девушки, будем признательны, если вместо чёрного вы&nbsp;выберете другой оттенок, который вам по&nbsp;душе. Из&nbsp;тёмных тонов нам особенно нравятся бордо и&nbsp;шоколад.</p>
+          <p>Мужчины, к&nbsp;чёрным брюкам можно подобрать, например, молочную или оливковую рубашку.</p>
+      </div>
+      <details id="fitting" hidden>
+        <summary>Примерить сочетания</summary>
+        <p>Выберите цвет платья и&nbsp;рубашки, чтобы посмотреть, как они сочетаются.</p>
+        <div class="garments">
+            <figure>
+              <svg viewBox="0 0 186 350" role="img" aria-label="Платье с драпировкой на талии">
+              <defs>
+              <linearGradient id="silkd">
+               <stop stop-color="#381909" stop-opacity=".39"/><stop offset=".08" stop-color="#ffdfae" stop-opacity="0.058"/><stop offset=".25" stop-color="#fbe4bf" stop-opacity="0.154"/><stop offset=".39" stop-color="#f9dec7" stop-opacity="0.026"/><stop offset=".67" stop-color="#2c0f0d" stop-opacity=".13"/><stop offset=".84" stop-color="#f9dcc8" stop-opacity="0.083"/><stop offset="1" stop-color="#290a0a" stop-opacity=".35"/>
+              </linearGradient>
+              <linearGradient id="darkd" x2="95%" y2="15%"><stop stop-color="#2c0a08" stop-opacity=".06"/><stop offset=".8" stop-color="#280a0c" stop-opacity=".25"/><stop offset="1" stop-color="#341510" stop-opacity=".38"/></linearGradient>
+              <linearGradient id="glintd" x2="1" y2=".1"><stop stop-color="#ffeac8" stop-opacity="0"/><stop offset=".75" stop-color="#ffe6cb" stop-opacity="0.179"/><stop offset="1" stop-color="#ffeddd" stop-opacity="0.038"/></linearGradient>
+              <linearGradient id="sash" x1="0" x2=".15" y1=".1" y2="1"><stop stop-color="#220804" stop-opacity=".24"/><stop offset=".4" stop-color="#fbe0c9" stop-opacity="0.083"/><stop offset=".8" stop-color="#fbedce" stop-opacity="0.166"/><stop offset="1" stop-color="#210b06" stop-opacity=".14"/></linearGradient>
+              <path id="gown" d="M58 48C59 37 60 17 61 11Q62 5 66 8C68 10 69 26 71 36Q88 46 115 37C117 26 117 12 120 8Q124 6 125 13L128 49Q133 58 128 67C123 80 119 92 120 101Q122 113 128 126C139 154 136 187 147 226Q155 259 160 288L171 323Q164 328 151 328C138 328 140 335 128 334Q110 330 107 336Q93 342 78 336C68 329 64 338 47 332Q38 327 24 328Q15 327 12 323Q29 284 37 234C41 211 47 186 49 164C51 136 60 123 65 102C66 90 61 77 57 66Q53 58 58 48ZM61 43L68 35Q67 7 64 10Q62 13 61 43ZM118 37L125 43Q124 10 122 10Q120 9 118 37Z" fill-rule="evenodd"/>
+              </defs>
+              <g fill="var(--fabric)">
+              <use href="#gown" stroke="#38201a" stroke-opacity=".53" stroke-width=".8"/>
+              <use href="#gown" fill="url(#silkd)"/>
+              <path d="M59 47L70 34Q90 47 116 35L127 47Q102 51 84 54Q76 56 59 47" fill="#260709" opacity=".29"/>
+              <path d="M59 47Q89 61 126 43Q101 69 72 78L59 69Q53 57 59 47Z"/>
+              <path d="M59 47Q89 61 126 43Q101 69 72 78L59 69Q53 57 59 47Z" fill="url(#sash)"/>
+              <path d="M59 49Q77 76 123 46Q73 84 59 49M58 61Q72 89 119 56Q79 92 58 61" fill="#290706" opacity=".24"/>
+              <path d="M60 49Q81 61 117 47Q85 63 60 49M65 71Q85 82 122 52Q92 82 65 71M61 75Q74 85 104 70L71 88" fill="#ffead0" opacity=".27"/>
+              <path d="M58 57C57 83 105 85 122 88L120 102Q99 103 64 89Z" fill="url(#sash)"/>
+              <path d="M61 75Q77 94 120 93L120 101Q69 89 61 75M64 87Q75 96 114 99L65 95" fill="#35140e" opacity=".26"/>
+              <path d="M65 94Q91 104 120 88L120 103Q84 118 65 104Z"/>
+              <path d="M65 94Q91 104 120 88L120 103Q84 118 65 104Z" fill="url(#sash)"/>
+              <path d="M67 107Q95 104 122 98Q89 110 67 107" fill="#32120c" opacity=".4"/>
+              <path d="M115 107C99 129 116 162 122 183Q144 266 125 333L107 332C129 246 100 175 103 140L101 113Z" fill="url(#darkd)"/>
+              <path d="M108 107Q130 109 137 190Q147 252 166 321Q151 333 142 322Q130 270 126 208Q121 151 108 107" fill="url(#glintd)"/>
+              <path d="M124 126C140 169 126 252 165 321L151 326C127 266 137 196 124 126" fill="url(#darkd)"/>
+              <path d="M99 130Q89 169 96 213C100 242 103 298 110 334L97 338L81 335Q103 269 82 217Z" fill="url(#glintd)"/>
+              <path d="M70 111C75 129 45 196 37 247Q33 289 15 322L27 326C51 267 49 162 70 111" fill="url(#glintd)"/>
+              <path d="M71 112C39 185 70 219 30 328Q38 326 46 331C71 255 53 174 71 112" fill="url(#darkd)"/>
+              <path d="M75 143Q66 215 44 329Q54 335 67 332Q57 282 75 143" fill="url(#glintd)"/>
+              <path d="M77 130C64 165 77 285 65 333Q72 331 78 335C68 262 82 167 77 130" fill="url(#darkd)"/>
+              <path d="M63 111C82 120 100 102 121 101C90 126 95 241 108 329Q99 346 77 335C80 183 75 165 63 111Z"/>
+              <path d="M63 111C82 120 100 102 121 101C90 126 95 241 108 329Q99 346 77 335C80 183 75 165 63 111Z" fill="url(#silkd)"/>
+              <path d="M65 106Q78 111 120 101C105 120 87 129 53 150Z" fill="url(#sash)"/>
+              <path d="M59 122Q113 107 120 100C105 116 69 126 59 122M52 154Q80 125 114 111C83 132 55 155 43 210Q49 173 52 154" fill="#33120f" opacity=".18"/>
+              <path d="M111 111C90 153 89 284 102 332L90 337Q78 172 111 111" fill="url(#glintd)"/>
+              <path d="M109 116C77 154 88 261 78 335C87 232 61 176 109 116" fill="#2c0c06" opacity=".17"/>
+              <path d="M122 99Q101 117 88 142Q76 165 72 204M64 103Q101 108 119 94M15 321Q24 325 31 324T50 328Q58 331 63 329T80 332Q98 340 107 331T122 329T141 327T168 320" fill="none" stroke="#41241b" stroke-width=".75" opacity=".52"/>
+              <path d="M66 103Q96 108 120 96M53 151C80 129 100 121 119 104M65 61Q84 71 114 52" stroke="#fddbbb" fill="none" stroke-width="1" opacity=".44"/>
+              <g fill="#c6934e" stroke="#835333" stroke-width=".4"><circle cx="119" cy="99" r="3.1"/><circle cx="116.8" cy="97" r="1.7"/><circle cx="116.4" cy="101" r="1.6"/><path d="M121 98q-12 21-4 35-6-21 4-35"/></g>
+              </g></svg>
+              <fieldset><legend>Платье</legend><div class="options"></div></fieldset>
+              <figcaption aria-live="polite"></figcaption>
+            </figure>
+            <figure>
+              <svg viewBox="0 0 186 350" role="img" aria-label="Рубашка с длинными рукавами и чёрные брюки">
+              <defs>
+              <linearGradient id="twill"><stop stop-color="#181718"/><stop offset=".18" stop-color="#262528"/><stop offset=".35" stop-color="#353336"/><stop offset=".43" stop-color="#242427"/><stop offset=".68" stop-color="#1b191a"/><stop offset="1" stop-color="#302f32"/></linearGradient>
+              <linearGradient id="linen"><stop stop-color="#311918" stop-opacity=".28"/><stop offset=".22" stop-color="#f8e4d8" stop-opacity="0.077"/><stop offset=".5" stop-color="#ffebce" stop-opacity="0"/><stop offset=".75" stop-color="#29140c" stop-opacity=".09"/><stop offset="1" stop-color="#320f06" stop-opacity=".31"/></linearGradient>
+              <linearGradient id="armShade"><stop stop-color="#291009" stop-opacity=".27"/><stop offset=".31" stop-color="#f5d6bd" stop-opacity="0.090"/><stop offset=".58" stop-color="#fde7cf" stop-opacity="0.016"/><stop offset="1" stop-color="#311507" stop-opacity=".28"/></linearGradient>
+              <path id="sleeve" d="M37 33C30 35 29 60 26 74L22 91Q19 96 22 101C16 105 22 111 19 118L16 146Q17 154 21 155L20 168L36 169L37 156Q42 154 41 138L42 117Q46 106 44 104Q44 99 46 95L51 66Z"/>
+              <path id="front" d="M72 18Q46 29 37 33C45 56 48 73 47 80L53 110Q50 120 54 123L53 133H133L134 125L132 121L134 109C132 92 141 68 139 68L149 33L114 18Z"/>
+              <g id="arm">
+              <use href="#sleeve" stroke="#38201a" stroke-width=".8" stroke-opacity=".62"/>
+              <use href="#sleeve" fill="url(#armShade)"/>
+              <path d="M38 43Q38 75 22 97Q36 85 38 43M21 101Q32 109 40 95Q30 105 21 101M19 113Q37 121 44 104Q32 116 19 113M35 154Q41 147 40 128L38 136L29 155M32 38Q24 62 25 86L33 48" fill="#260903" opacity=".19"/>
+              <path d="M21 104Q27 109 35 106L21 110ZM22 116L23 149L27 121L36 117M26 94Q35 93 41 82L36 93" fill="#ffe5c7" opacity=".17"/>
+              <g fill="none" stroke="#351a11" opacity=".58" stroke-width=".7"><path d="M19 154L37 156M20 156L37 158M21 166L35 167M25 154L28 126M22 100L27 101"/></g>
+              <circle cx="32.5" cy="162.3" r="1.3" fill="#c19865" stroke="#58382b" stroke-width=".45"/></g>
+              <g id="leg">
+              <path d="M53 129Q47 152 47 177L51 240L50 253Q53 274 49 316L52 323L51 334Q67 338 86 335L85 324L87 320L85 268L88 242L92 183L95 167L93 131Z" fill="url(#twill)" stroke="#191618" stroke-width=".9"/>
+              <path d="M70 154Q71 202 68 228L67 235C76 267 65 302 68 333M82 187Q82 243 78 258L80 266M56 133Q54 149 48 156M49 161Q60 148 61 133M85 324L67 322" fill="none" stroke="#100f11" stroke-width=".88" opacity=".76"/>
+              <path d="M70 139L69 230Q68 249 58 287Q60 247 53 234Q61 254 62 193Z" fill="#b0a7a5" opacity=".095"/>
+              <path d="M74 139L70 182L85 264L84 244L86 185M52 265Q65 276 78 327Q55 295 52 265M51 315Q72 325 84 320L68 315" fill="#090608" opacity=".2"/>
+              <path d="M69 183L70 162M68 244L67 262M53 315Q73 320 79 318M51 331Q73 335 85 331" fill="none" stroke="#eee3d7" opacity=".18" stroke-width=".63"/>
+              </g>
+              <g id="button" stroke-width=".45"><circle r="1.58" fill="#372418" opacity=".64"/><circle cy="-.35" r="1.28" fill="#ecd7bb" opacity=".75"/><circle cy="-.4" r=".48" fill="#735437"/></g>
+              </defs>
+              <use href="#leg"/><use href="#leg" transform="translate(186 0) scale(-1 1)"/>
+              <path d="M88 134L88 161Q89 170 95 172M91 165L93 182M98 140V166" fill="none" stroke="#070508" stroke-width="1" opacity=".64"/>
+              <g fill="var(--fabric)">
+              <use href="#arm"/><use href="#arm" transform="translate(186 0) scale(-1 1)"/>
+              <use href="#front" stroke="#381d15" stroke-width=".87" stroke-opacity=".75"/><use href="#front" fill="url(#linen)"/>
+              <path d="M37 33C48 39 48 58 50 72C51 84 70 107 71 123L51 76Q44 53 37 33M147 35Q138 53 127 72Q136 69 134 99L124 114L129 102Q130 80 125 71M53 109L86 118Q61 120 53 109M133 120L107 126L129 125M51 116Q65 130 74 123L73 127L56 129" fill="#280e07" opacity=".2"/>
+              <path d="M44 36Q60 34 71 26L64 32L71 43M58 90L72 110L62 95L57 74M115 55L126 53L131 49L114 85M107 74L107 123L100 105M78 52L84 82L82 39" fill="#ffe4c1" opacity=".11"/>
+              <g fill="none" stroke="#391f16" stroke-width=".7" opacity=".51"><path d="M37 34Q47 56 47 77M149 34Q140 53 139 77M90.3 41V130M96.3 41V130M54 122L68 125M134 109L117 117M109 60H129V79L119 83L109 79ZM109 63H129"/></g>
+              <path d="M91 45V129" fill="none" stroke="#ffddbc" stroke-width=".7" opacity=".33"/>
+              <path d="M72 18L75 11C82 7 105 7 111 11L114 18L93 49Z" stroke="#3b241b" stroke-width=".82"/>
+              <path d="M75 11Q92 17 111 11L112 22L93 48L74 21Z" fill="#34170e" opacity=".39"/>
+              <path d="M80 20Q92 24 106 20L93 46Z" fill="url(#armShade)" stroke="#795642" stroke-width=".65"/>
+              <path d="M76 11Q75 20 93 40L80 52L68 22Z M110 11Q111 20 93 40L106 52L118 22Z" fill="#301609" opacity=".25"/>
+              <path d="M75 11Q71 17 93 39L80 48L68 21Z M111 11Q115 17 93 39L106 48L118 21Z" stroke="#4a2d21" stroke-width=".8" stroke-opacity=".75"/>
+              <path d="M75 12L70 21L80 46L90 39Q68 20 75 12M110 12L115 22L106 45L95 39Q117 20 110 12" fill="#fad7bd" opacity=".13"/>
+              <use href="#button" x="93.3" y="46"/><use href="#button" x="93.3" y="64"/><use href="#button" x="93.3" y="82"/><use href="#button" x="93.3" y="100"/><use href="#button" x="93.3" y="118"/>
+              </g>
+              <path d="M53 128Q93 131 133 128V136Q93 139 53 136Z" fill="#201918" stroke="#120e0f" stroke-width="1"/>
+              <path d="M55 129Q92 132 131 129" fill="none" stroke="#746058" stroke-width=".64"/>
+              <rect x="85" y="130" width="15" height="7.5" rx="1.6" stroke="#bc975f" stroke-width="1.6" fill="none"/>
+              <path d="M93 134h8" stroke="#caab79" stroke-width="1.3"/>
+              <path d="M67 128v10m52-10v10" stroke="#181515" stroke-width="4"/><path d="M66 128v10m52-10v10" stroke="#504746" stroke-width=".8"/>
+              </svg>
+              <fieldset><legend>Рубашка</legend><div class="options"></div></fieldset>
+              <figcaption aria-live="polite"></figcaption>
+            </figure>
+        </div>
+        <button type="button" class="textlink">Другое сочетание <span aria-hidden="true">→</span></button>
+      </details>
+    </section>
+    <section id="program">
+      <h2>Программа дня</h2>
+      <p>Появится позже</p>
+    </section>
+    <section id="wishes">
+      <h2>Пожелания</h2>
+      <p>Главное для нас — провести этот день вместе. А если вы задумали сюрприз, договоритесь с ведущим. Мы постараемся ни о чём не догадаться!</p>
+      <div class="ornament" aria-hidden="true"></div>
+    </section>
+    <section id="rsvp">
+      <h2>Анкета гостя</h2>
+      <p id="unavailable" role="alert">Анкета не загрузилась. Обновите страницу в браузере. Если это не поможет, напишите нам в чате.</p>
+      <form id="reply" method="post" data-google action="https://script.google.com/macros/s/AKfycbwpZ7Wgja93D3FZTqjRCd_xIxIT8zsI3u8JGmqjO72QI3bfuupS0X9pM8hBY_9aPZhRfQ/exec" hidden>
+        <p>Пожалуйста, заполните анкету отдельно за каждого взрослого.<span id="deadline"></span></p>
+        <p class="hint">Если вы уже отвечали и закрыли страницу, напишите Фёдору в чате. Он поможет изменить ответ.</p>
+        <label class="caption" for="guest">Ваше имя и фамилия</label>
+        <input id="guest" name="name" type="text" required autocomplete="name" maxlength="100" placeholder="Имя и фамилия">
+        <fieldset>
+          <legend>Получится прийти?</legend>
+          <div class="choices" data-group="attendance"></div>
+        </fieldset>
+        <p id="maybe" class="hint" hidden>Мы свяжемся с вами позже. Остальные вопросы можно пропустить.</p>
+        <div id="extra" hidden>
+          <fieldset>
+            <legend>Записать с вами детей?</legend>
+            <p class="hint">Детей указывает один взрослый. Если нужен трансфер, пусть их запишет тот, кто поедет с ними.</p>
+            <div class="choices" data-group="kids"></div>
+            <div id="child-count" class="counter" hidden>
+              <label for="children">Сколько детей?</label>
+              <button type="button" aria-label="На одного ребёнка меньше">−</button>
+              <input type="number" inputmode="numeric" min="1" max="30" value="1" id="children" name="children">
+              <button type="button" aria-label="На одного ребёнка больше">+</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Что будете пить?</legend>
+            <p class="hint">Можно выбрать несколько напитков или пропустить вопрос.</p>
+            <div class="choices" data-group="drinks"></div>
+            <fieldset id="wine" hidden>
+              <legend>Какое вино?</legend>
+              <div class="choices" data-group="colors"></div>
+              <label hidden>Красное вино<select data-wine="Красное"></select></label>
+              <label hidden>Белое вино<select data-wine="Белое"></select></label>
+            </fieldset>
+            <label id="custom" hidden>Ваш вариант<input type="text" id="other" name="other" maxlength="140"></label>
+          </fieldset>
+          <fieldset>
+            <legend>Нужен обратный трансфер?</legend>
+            <p class="hint" id="route">После праздника до общей точки в городе.</p>
+            <div class="choices" data-group="transfer"></div>
+            <div id="kid-seats" class="counter" hidden>
+              <label for="seats">Мест для детей</label>
+              <button type="button" aria-label="На одно место меньше">−</button>
+              <input type="number" min="0" max="1" value="0" inputmode="numeric" id="seats" name="seats">
+              <button type="button" aria-label="На одно место больше">+</button>
+            </div>
+            <p id="seat-note" class="hint" hidden></p>
+          </fieldset>
+        </div>
+        <input hidden tabindex="-1" aria-hidden="true" name="website" type="text" autocomplete="off">
+        <p class="hint">Ответы сохраняются в закрытой Google Таблице. Доступ к ней есть только у Фёдора.</p>
+        <button id="send" class="solid">Отправить ответ</button>
+        <p id="failure" role="alert" hidden></p>
+      </form>
+      <div id="saved" hidden tabindex="-1" role="status">
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path pathLength="1" d="M11 33Q17 28 25 44Q39 20 54 17"/>
+          </svg>
+        </div>
+        <h3>Ответ сохранён</h3>
+        <p></p>
+        <button id="another" class="solid">Ответить за другого гостя</button>
+        <button id="edit" class="textlink">Изменить мой ответ</button>
+      </div>
+    </section>
+    <footer>
+      <h2>Контакты</h2>
+      <p id="people">Контакты ведущего и организатора добавим чуть позже. Пока можно написать нам в том чате, где вы получили приглашение.</p>
+      <div class="ornament" aria-hidden="true"></div>
+      <p class="sign">С любовью,<br>Настя и Фёдор</p>
+      <a href="#greeting">К началу письма ↑</a>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

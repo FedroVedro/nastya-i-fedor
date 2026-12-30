@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+ <rect width="80" height="80" rx="40" fill="#591c23"/>
+ <g fill="none" stroke="#deb383" stroke-width="2.2">
+ <path id="leaf" d="M40 40C25 30 34 15 40 6Q41 19 47 24T40 40M40 40Q41 28 39 22"/>
+ <use href="#leaf" transform="rotate(72 40 40)"/><use href="#leaf" transform="rotate(144 40 40)"/><use href="#leaf" transform="rotate(216 40 40)"/><use href="#leaf" transform="rotate(288 40 40)"/>
+ </g></svg>
