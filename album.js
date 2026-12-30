@@ -28,6 +28,18 @@
   story.append(track);
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   let index=-1, position=-1;
+  // An in-app toolbar or keyboard can resize the viewport while scrolling.
+  // Keep the steps, typography and last frame stable until the phone turns.
+  const touch=navigator.maxTouchPoints>0 || matchMedia('(pointer:coarse)').matches;
+  let layoutWidth=0;
+  function resize(){
+    if(innerHeight>0 && (!touch || innerWidth!==layoutWidth)){
+      layoutWidth=innerWidth;
+      story.classList.toggle('compact',innerHeight<=540);
+      if(touch) story.style.setProperty('--album-vh',innerHeight/100+'px');
+    }
+    update();
+  }
   function update(){
     const step=stops[0].getBoundingClientRect().height;
     if(!step) return; // The letter is still closed.
@@ -50,10 +62,10 @@
     forward.setAttribute('aria-disabled',String(index===last));
   }
   window.addEventListener('scroll',update,{passive:true});
-  window.addEventListener('resize',update);
+  window.addEventListener('resize',resize);
   motion.addEventListener('change',update);
   new ResizeObserver(update).observe(story);
-  update();
+  resize();
 
   // Buttons, arrow keys and swipes all navigate the same scroll positions.
   function move(step){

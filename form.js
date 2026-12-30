@@ -40,6 +40,56 @@
   const checked=name=>[...form.querySelectorAll('input[name="'+name+'"]:checked')].map(el=>el.value);
   const choice=name=>checked(name)[0]||'';
   const color=form.querySelector('[name="colors"]');
+  const send=$('send'), failure=$('failure');
+  const sendLabel=send.textContent;
+  const notices=new Map();
+  const prompts={
+    guest:'Укажите имя и фамилию.',
+    attendance:'Выберите, получится ли у вас прийти.',
+    kids:'Уточните, будут ли с вами дети.',
+    children:'Укажите число детей от 1 до 30.',
+    transfer:'Уточните, нужен ли вам обратный трансфер.',
+    colors:'Выберите цвет вина. Можно оба.',
+    other:'Напишите, что вы хотели бы пить.'
+  };
+  function promptFor(field){
+    if(field.dataset.wine) return field.dataset.wine==='Красное'
+      ? 'Выберите сладость красного вина.' : 'Выберите сладость белого вина.';
+    if(field.id==='seats') return 'Укажите число детских мест от 0 до '+field.max+'.';
+    return prompts[field.id||field.name] || 'Проверьте ответ.';
+  }
+  // A WebView may not display native validation bubbles, especially on custom radio buttons.
+  function checkAnswers(){
+    let first;
+    for(const field of form.elements){
+      if(!field.willValidate || field.validity.valid) continue;
+      const box=field.closest('.choices') || field.closest('.counter,label') || field;
+      if(!first) first={field,box};
+      if(notices.has(box)) continue;
+      const msg=document.createElement('p');
+      msg.className='field-error';
+      msg.id='error-'+(field.id||field.name||field.dataset.wine);
+      msg.textContent=promptFor(field);
+      const controls=box.matches('.choices')?box.querySelectorAll('input'):[field];
+      for(const control of controls){
+        control.setAttribute('aria-invalid','true');
+        control.setAttribute('aria-describedby',msg.id);
+      }
+      box.after(msg);
+      notices.set(box,{field,controls,msg});
+    }
+    if(!first) return true;
+    first.field.focus({preventScroll:true});
+    reveal(first.box,notices.get(first.box).msg);
+    return false;
+  }
+  function reveal(start,end){
+    const view=window.visualViewport, top=view?.offsetTop||0;
+    if(start.getBoundingClientRect().top<top+32 ||
+       end.getBoundingClientRect().bottom>top+(view?.height||innerHeight)-16){
+      start.scrollIntoView({block:'center'});
+    }
+  }
   function refresh(){
     const status=choice('attendance'), extra=['Буду','Не уверен'].includes(status);
     $('maybe').hidden=status!=='Не уверен';
@@ -66,9 +116,24 @@
     for(const field of [$('guest'),$('other')]){
       field.setCustomValidity(field.value&&!field.value.trim()?'Введите текст':'');
     }
-    $('failure').hidden=true;
+    for(const [box,{field,controls,msg}] of notices){
+      if(field.willValidate && !field.validity.valid){
+        msg.textContent=promptFor(field);
+        continue;
+      }
+      for(const control of controls){
+        control.removeAttribute('aria-invalid');
+        control.removeAttribute('aria-describedby');
+      }
+      msg.remove();
+      notices.delete(box);
+    }
+    failure.hidden=true;
+    send.textContent=sendLabel;
   }
-  form.oninput=e=>{
+  let sending=false;
+  form.oninput=form.onchange=e=>{
+    if(sending) return;
     const el=e.target;
     if(el.name==='drinks' && el.checked){
       for(const item of form.querySelectorAll('[name="drinks"]')){
@@ -100,28 +165,34 @@
     $('saved').focus({preventScroll:true});
     $('rsvp').scrollIntoView();
   }
+  form.noValidate=true;
+  send.setAttribute('aria-live','polite');
   form.onsubmit=async e=>{
     e.preventDefault();
-    if(form.inert) return;
+    if(sending) return;
+    refresh();
+    if(!checkAnswers()) return;
     // The portable review file has no action or network access.
     if(preview) return showResult(choice('attendance'));
-    const reply=payload();
-    if(google){
-      // Same content after a lost response retries the same revision. A late
-      // request must never replace a newer edit, even if it arrives last.
-      const current=JSON.stringify(reply);
-      if(current!==previous) version++;
-      previous=current;
-      reply.revision=version;
-      reply.request=crypto.randomUUID();
-      reply.website=form.elements.website.value;
-    }
-    form.inert=true;
-    $('send').textContent='Сохраняем…';
-    $('failure').hidden=true;
-    const ctrl=new AbortController();
-    const timeout=setTimeout(()=>ctrl.abort(),google?32000:12000);
+    sending=true;
+    const enabled=form.querySelectorAll('input:enabled,select:enabled,button:enabled');
+    let timeout,waiting;
     try{
+      const reply=payload();
+      if(google){
+        // Keep the same revision for retries and issue a new receipt per attempt.
+        const current=JSON.stringify(reply);
+        if(current!==previous) version++;
+        previous=current;
+        reply.revision=version;
+        reply.request=crypto.randomUUID();
+        reply.website=form.elements.website.value;
+      }
+      for(const control of enabled) control.disabled=true;
+      send.textContent='Сохраняем…';
+      waiting=setTimeout(()=>{send.textContent='Ждём подтверждения…'},5000);
+      const ctrl=new AbortController();
+      timeout=setTimeout(()=>ctrl.abort(),google?32000:12000);
       // Apps Script accepts a simple POST and redirects to a one-use receipt.
       const res=await fetch(form.action,{
         method:'POST',headers:{'Content-Type':google?'text/plain;charset=UTF-8':'application/json'},
@@ -133,12 +204,15 @@
       if(receipt.ok!==true || (google && receipt.request!==reply.request)) throw new Error('Missing receipt');
       showResult(reply.attendance);
     }catch{
-      $('failure').textContent='Сохранение не подтверждено. Проверьте соединение и нажмите «Отправить ответ» ещё раз. Ваши данные остались в форме.';
-      $('failure').hidden=false;
+      failure.textContent='Подтверждение не пришло. Ответы остались в анкете. Проверьте интернет и повторите отправку. Если не получится, напишите нам в чате.';
+      failure.hidden=false;
     }finally{
       clearTimeout(timeout);
-      form.inert=false;
-      $('send').textContent='Отправить ответ';
+      clearTimeout(waiting);
+      for(const control of enabled) control.disabled=false;
+      sending=false;
+      send.textContent=failure.hidden?sendLabel:'Повторить отправку';
+      if(!failure.hidden) reveal(send,failure);
     }
   };
   function edit(another){
