@@ -2,8 +2,78 @@
 const byId = id => document.getElementById(id);
 const intro = byId('intro'), cover = byId('cover'), card = byId('card');
 const letter = byId('letter'), dog = byId('dog');
+const secret = byId('secret');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let busy = false;
+
+// Two joints in the original engraving. Only this small part of the print moves.
+const pose = document.createElement('canvas');
+pose.width=84*2; pose.height=64*2;
+pose.className='whippet';
+pose.setAttribute('aria-hidden','true');
+const brush=pose.getContext('2d');
+let dogTimer, dogFrame;
+function restDog(){
+  clearTimeout(dogTimer);
+  cancelAnimationFrame(dogFrame);
+  pose.remove();
+  pose.style.opacity=0;
+}
+function cueDog(delay=2450){
+  restDog();
+  if(!brush || !window.Path2D || !cover.naturalWidth || document.hidden ||
+     reduced.matches || intro.hidden || busy || secret.open) return;
+  dogTimer=setTimeout(prickEar,delay);
+}
+function prickEar(){
+  // Coordinates use the 941 × 1672 artwork, including the JPEG in the offline copy.
+  const paper=new Path2D('M181 1353 Q180 1327 198 1326 Q205 1315 219 1316 L249 1311 Q252 1327 226 1339 L221 1344 H199 Q198 1353 181 1353Z');
+  const head=new Path2D('M199 1332 Q201 1323 209 1320 Q213 1318 221 1319 L241 1314 Q248 1313 245 1320 Q242 1329 227 1335 Q218 1346 209 1343 Q199 1341 199 1332Z');
+  const ear=new Path2D('M204 1328 Q187 1327 184 1349 Q184 1353 192 1349 Q197 1346 198 1341 L203 1340 Q206 1335 204 1328Z');
+  const start=performance.now();
+  cover.after(pose);
+  function pivot(x,y,angle){
+    brush.translate(x,y);
+    brush.rotate(angle);
+    brush.translate(-x,-y);
+  }
+  function print(outline){
+    brush.save();
+    brush.clip(outline);
+    brush.drawImage(cover,0,0);
+    brush.restore();
+  }
+  function frame(now){
+    const t=Math.max(0,now-start);
+    if(t>=1700){ cueDog(7300); return; }
+    function gesture(from,peak,hold,end){
+      const u=Math.max(0,Math.min(1,(t-from)/(peak-from),(end-t)/(end-hold)));
+      return u*u*(3-2*u);
+    }
+    const lift=gesture(120,590,875,1700);
+    const flick=gesture(45,235,255,575);
+    pose.style.opacity=Math.min(1,t/105,(1700-t)/180);
+    brush.setTransform(2,0,0,2,-172*2,-1294*2);
+    brush.clearRect(172,1294,84,64);
+    // Expose matching paper and the nape under the raised muzzle.
+    brush.save();
+    brush.clip(paper);
+    brush.drawImage(cover,340,1240,72,44,178,1310,72,44);
+    brush.drawImage(cover,198,1343,23,2,198,1336,23,9);
+    brush.restore();
+    pivot(209,1335,-.27*lift);
+    print(head);
+    pivot(202,1333,.65*flick+.13*lift);
+    print(ear);
+    dogFrame=requestAnimationFrame(frame);
+  }
+  dogFrame=requestAnimationFrame(frame);
+}
+cover.addEventListener('load',()=>cueDog());
+document.addEventListener('visibilitychange',()=>cueDog());
+reduced.addEventListener('change',()=>cueDog());
+secret.addEventListener('close',()=>cueDog(7300));
+cueDog();
 
 // Coordinates follow the empty spaces between the engraved branches of the 941 × 1672 cover.
 const branches = [
@@ -14,7 +84,7 @@ const branches = [
 ];
 
 function prepareFlowers(){
-  if(card.querySelector('canvas') || !cover.naturalWidth) return;
+  if(card.querySelector(':scope > canvas') || !cover.naturalWidth) return;
   const layer = document.createElement('canvas');
   layer.width = 941; layer.height = 1672;
   const ctx = layer.getContext('2d');
@@ -92,12 +162,14 @@ function sign(){
 async function openLetter(){
   if(busy || intro.hidden) return;
   busy = true;
+  restDog();
   intro.inert = true;
   letter.hidden = false;
   letter.inert = true;
   scrollTo(0,0);
   try{prepareFlowers()}catch{ /* The invitation also works without canvas artwork. */ }
-  if(!reduced.matches && card.querySelectorAll('canvas').length===4){
+  const flowers=card.querySelectorAll(':scope > canvas');
+  if(!reduced.matches && flowers.length===4){
     let penTimer;
     try{
       gild();
@@ -115,7 +187,7 @@ async function openLetter(){
         page.nextElementSibling.hidden=true;
         penTimer=setTimeout(sign,620);
       }
-      const parts = [...card.querySelectorAll('canvas')].map((canvas,i)=>{
+      const parts = [...flowers].map((canvas,i)=>{
         const {left,top} = branches[i];
         const x=left?-1:1, y=top?-1:1;
         return anim(canvas,[
@@ -158,13 +230,16 @@ byId('show-cover').onclick = ()=>{
   document.body.classList.add('closed');
   intro.hidden = false;
   intro.inert = false;
+  cueDog();
   scrollTo(0,0);
   byId('reveal').focus({preventScroll:true});
 };
 dog.onclick = ()=>{
-  if(!busy && !intro.hidden) byId('secret').showModal();
+  if(busy || intro.hidden) return;
+  restDog();
+  secret.showModal();
 };
-byId('secret').onclick=e=>{if(e.target===byId('secret')) byId('secret').close()};
+secret.onclick=e=>{if(e.target===secret) secret.close()};
 for(const key of ['date','gathering','venue','address','deadline','route','plannerName','plannerPhone']){
   if(wedding[key]) byId(key).textContent=(key==='deadline'?' ':'')+wedding[key];
 }
